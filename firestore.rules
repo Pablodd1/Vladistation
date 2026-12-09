@@ -1,0 +1,381 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'jasmelacosta@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ---------- Entity Validation Blueprints ----------
+    function isValidFamilyAccount(data, familyId) {
+      return data.keys().hasAll([
+          'ownerId', 'displayName', 'planTier', 'trialDaysRemaining',
+          'childName', 'pin', 'ageTier', 'languages', 'primaryLanguage',
+          'rotateLanguages', 'enabledActivities', 'challengesPerRound',
+          'watchMinutes', 'dailyLimitMinutes', 'allowTapFallback', 'allowKidSearch',
+          'channels', 'customChallenges', 'exerciseRepOverrides',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'displayName', 'planTier', 'trialDaysRemaining',
+          'childName', 'pin', 'ageTier', 'languages', 'primaryLanguage',
+          'rotateLanguages', 'enabledActivities', 'challengesPerRound',
+          'watchMinutes', 'dailyLimitMinutes', 'allowTapFallback', 'allowKidSearch',
+          'channels', 'customChallenges', 'exerciseRepOverrides',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == familyId
+        && isValidString(data.displayName, 1, 80)
+        && data.planTier in ['beta_demo', 'trial', 'founder', 'family']
+        && data.trialDaysRemaining is int
+        && data.trialDaysRemaining >= 0
+        && data.trialDaysRemaining <= 365
+        && isValidString(data.childName, 1, 40)
+        && data.pin is string
+        && data.pin.size() == 4
+        && data.pin.matches('^[0-9]{4}$')
+        && data.ageTier in ['3-5', '6-8', '9-12']
+        && data.languages is list
+        && data.languages.size() >= 1
+        && data.languages.size() <= 7
+        && data.languages.hasOnly(['es', 'en', 'pt', 'ru', 'fr', 'it', 'ht'])
+        && data.primaryLanguage in ['es', 'en', 'pt', 'ru', 'fr', 'it', 'ht']
+        && data.rotateLanguages is bool
+        && data.enabledActivities is list
+        && data.enabledActivities.size() >= 1
+        && data.enabledActivities.size() <= 6
+        && data.enabledActivities.hasOnly([
+          'physical', 'numerical', 'alphanumerical', 'sign', 'language', 'translation'
+        ])
+        && data.challengesPerRound is int
+        && data.challengesPerRound >= 1
+        && data.challengesPerRound <= 10
+        && data.watchMinutes is int
+        && data.watchMinutes >= 1
+        && data.watchMinutes <= 30
+        && data.dailyLimitMinutes is int
+        && data.dailyLimitMinutes in [0, 30, 60, 90]
+        && data.allowTapFallback is bool
+        && data.allowKidSearch is bool
+        && data.channels is list
+        && data.channels.size() <= 20
+        && (data.channels.size() == 0 || data.channels[0] is map)
+        && data.customChallenges is list
+        && data.customChallenges.size() <= 40
+        && (data.customChallenges.size() == 0 || data.customChallenges[0] is map)
+        && data.exerciseRepOverrides is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSessionLog(data, familyId) {
+      return data.keys().hasAll([
+          'ownerId', 'videoId', 'videoTitle', 'challengesCompleted',
+          'totalReps', 'watchMinutes', 'categories', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'videoId', 'videoTitle', 'challengesCompleted',
+          'totalReps', 'watchMinutes', 'categories', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == familyId
+        && data.videoId is string
+        && data.videoId.size() == 11
+        && data.videoId.matches('^[a-zA-Z0-9_\\-]{11}$')
+        && isValidString(data.videoTitle, 1, 160)
+        && data.challengesCompleted is int
+        && data.challengesCompleted >= 1
+        && data.challengesCompleted <= 100
+        && data.totalReps is int
+        && data.totalReps >= 0
+        && data.totalReps <= 500
+        && data.watchMinutes is int
+        && data.watchMinutes >= 1
+        && data.watchMinutes <= 60
+        && data.categories is list
+        && data.categories.size() >= 1
+        && data.categories.size() <= 6
+        && data.categories.hasOnly([
+          'physical', 'numerical', 'alphanumerical', 'sign', 'language', 'translation'
+        ])
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDemoFeedback(data) {
+      return data.keys().hasAll([
+          'ownerId', 'familyName', 'rating', 'comment', 'interestedInPlan', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'familyName', 'rating', 'comment', 'interestedInPlan', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.familyName, 1, 80)
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && isValidString(data.comment, 1, 500)
+        && data.interestedInPlan in ['monthly', 'annual', 'free_only']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInteractionLog(data, familyId) {
+      return data.keys().hasAll([
+          'ownerId', 'eventType', 'label', 'detail', 'category', 'language', 'outcome', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'eventType', 'label', 'detail', 'category', 'language', 'outcome', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == familyId
+        && data.eventType in [
+          'video_selected', 'challenge_started', 'voice_answer', 'tap_answer',
+          'exercise_completed', 'sign_completed', 'hint_used', 'round_completed',
+          'video_unlocked', 'language_changed', 'parent_opened',
+          'camera_error', 'mic_error', 'video_error', 'channel_error', 'issue_reported'
+        ]
+        && isValidString(data.label, 1, 160)
+        && isValidString(data.detail, 0, 200)
+        && data.category in [
+          'physical', 'numerical', 'alphanumerical', 'sign', 'language', 'translation', 'general'
+        ]
+        && data.language in ['es', 'en', 'pt', 'ru', 'fr', 'it', 'ht']
+        && data.outcome in ['success', 'retry', 'info', 'error']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTesterSession(data) {
+      return data.keys().hasAll([
+          'ownerId', 'username', 'childName', 'deviceType', 'primaryLang',
+          'languagesUsed', 'categoriesUsed', 'roundsCompleted', 'challengesCompleted',
+          'retriesCount', 'hintsUsed', 'repsCount', 'watchMinutes', 'issueCount',
+          'events', 'issues', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'username', 'childName', 'deviceType', 'primaryLang',
+          'languagesUsed', 'categoriesUsed', 'roundsCompleted', 'challengesCompleted',
+          'retriesCount', 'hintsUsed', 'repsCount', 'watchMinutes', 'issueCount',
+          'events', 'issues', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.username, 1, 60)
+        && isValidString(data.childName, 1, 40)
+        && data.deviceType in ['mobile', 'tablet', 'desktop']
+        && data.primaryLang in ['es', 'en', 'pt', 'ru', 'fr', 'it', 'ht']
+        && data.languagesUsed is list
+        && data.languagesUsed.size() >= 1
+        && data.languagesUsed.size() <= 7
+        && data.languagesUsed.hasOnly(['es', 'en', 'pt', 'ru', 'fr', 'it', 'ht'])
+        && data.categoriesUsed is list
+        && data.categoriesUsed.size() <= 6
+        && data.categoriesUsed.hasOnly([
+          'physical', 'numerical', 'alphanumerical', 'sign', 'language', 'translation'
+        ])
+        && data.roundsCompleted is int
+        && data.roundsCompleted >= 0
+        && data.roundsCompleted <= 200
+        && data.challengesCompleted is int
+        && data.challengesCompleted >= 0
+        && data.challengesCompleted <= 500
+        && data.retriesCount is int
+        && data.retriesCount >= 0
+        && data.retriesCount <= 500
+        && data.hintsUsed is int
+        && data.hintsUsed >= 0
+        && data.hintsUsed <= 200
+        && data.repsCount is int
+        && data.repsCount >= 0
+        && data.repsCount <= 2000
+        && data.watchMinutes is int
+        && data.watchMinutes >= 0
+        && data.watchMinutes <= 300
+        && data.issueCount is int
+        && data.issueCount >= 0
+        && data.issueCount <= 100
+        && data.events is list
+        && data.events.size() <= 25
+        && (data.events.size() == 0 || (data.events[0] is string && data.events[0].size() <= 160))
+        && data.issues is list
+        && data.issues.size() <= 12
+        && (data.issues.size() == 0 || (data.issues[0] is string && data.issues[0].size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---------- Collections ----------
+    match /families/{familyId} {
+      allow get: if isValidId(familyId) && (isOwner(familyId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(familyId)
+        && familyId == request.auth.uid
+        && isValidFamilyAccount(incoming(), familyId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().planTier == 'beta_demo'
+        && incoming().trialDaysRemaining == 14
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(familyId)
+        && isValidFamilyAccount(incoming(), familyId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'planTier', 'trialDaysRemaining', 'updatedAt'
+            ])
+          )
+          || (
+            isOwner(familyId)
+            && incoming().planTier == existing().planTier
+            && incoming().trialDaysRemaining == existing().trialDaysRemaining
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'childName', 'pin', 'ageTier', 'languages',
+              'primaryLanguage', 'rotateLanguages', 'enabledActivities',
+              'challengesPerRound', 'watchMinutes', 'dailyLimitMinutes',
+              'allowTapFallback', 'allowKidSearch', 'channels', 'customChallenges',
+              'exerciseRepOverrides', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(familyId) && (isOwner(familyId) || isAdmin());
+
+      match /sessions/{sessionId} {
+        allow get: if isValidId(familyId) && isValidId(sessionId)
+          && (isOwner(familyId) || isAdmin());
+
+        allow list: if isValidId(familyId)
+          && ((isOwner(familyId) && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isVerifiedUser()
+          && isValidId(familyId)
+          && isValidId(sessionId)
+          && isOwner(familyId)
+          && isValidSessionLog(incoming(), familyId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/families/$(familyId));
+
+        allow update: if false;
+
+        allow delete: if isValidId(familyId) && isValidId(sessionId)
+          && (isOwner(familyId) || isAdmin());
+      }
+
+      match /interactions/{interactionId} {
+        allow get: if isValidId(familyId) && isValidId(interactionId)
+          && (isOwner(familyId) || isAdmin());
+
+        allow list: if isValidId(familyId)
+          && ((isOwner(familyId) && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isVerifiedUser()
+          && isValidId(familyId)
+          && isValidId(interactionId)
+          && isOwner(familyId)
+          && isValidInteractionLog(incoming(), familyId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/families/$(familyId));
+
+        allow update: if false;
+
+        allow delete: if isValidId(familyId) && isValidId(interactionId)
+          && (isOwner(familyId) || isAdmin());
+      }
+    }
+
+    match /testerSessions/{sessionId} {
+      allow get: if isValidId(sessionId)
+        && (isOwner(existing().ownerId) || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(sessionId)
+        && isValidTesterSession(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(sessionId)
+        && isValidTesterSession(incoming())
+        && isOwner(existing().ownerId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'childName', 'deviceType', 'primaryLang',
+          'languagesUsed', 'categoriesUsed', 'roundsCompleted', 'challengesCompleted',
+          'retriesCount', 'hintsUsed', 'repsCount', 'watchMinutes', 'issueCount',
+          'events', 'issues', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(sessionId)
+        && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    match /demoFeedback/{feedbackId} {
+      allow get: if isValidId(feedbackId)
+        && (isOwner(existing().ownerId) || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(feedbackId)
+        && isValidDemoFeedback(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isValidId(feedbackId)
+        && (isOwner(existing().ownerId) || isAdmin());
+    }
+  }
+}

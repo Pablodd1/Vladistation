@@ -1,0 +1,393 @@
+{
+  "entities": {
+    "FamilyAccount": {
+      "title": "FamilyAccount",
+      "description": "Parent-owned Vladistation Kids configuration, approved YouTube channels, activity settings, and beta/trial plan metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["beta_demo", "trial", "founder", "family"]
+        },
+        "trialDaysRemaining": {
+          "type": "number"
+        },
+        "childName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "ageTier": {
+          "type": "string",
+          "enum": ["3-5", "6-8", "9-12"]
+        },
+        "languages": {
+          "type": "array",
+          "description": "Enabled voice/UI language codes (1 to 7 items: es, en, pt, ru, fr, it, ht)."
+        },
+        "primaryLanguage": {
+          "type": "string",
+          "enum": ["es", "en", "pt", "ru", "fr", "it", "ht"]
+        },
+        "rotateLanguages": {
+          "type": "boolean"
+        },
+        "enabledActivities": {
+          "type": "array",
+          "description": "Enabled challenge activity categories (1 to 6 items)."
+        },
+        "challengesPerRound": {
+          "type": "number"
+        },
+        "watchMinutes": {
+          "type": "number"
+        },
+        "dailyLimitMinutes": {
+          "type": "number",
+          "description": "Daily watch-time cap in minutes: 0 (unlimited), 30, 60, or 90."
+        },
+        "allowTapFallback": {
+          "type": "boolean"
+        },
+        "allowKidSearch": {
+          "type": "boolean"
+        },
+        "channels": {
+          "type": "array",
+          "description": "Parent-approved YouTube channel profiles (up to 20)."
+        },
+        "customChallenges": {
+          "type": "array",
+          "description": "Parent-created custom challenges (up to 40)."
+        },
+        "exerciseRepOverrides": {
+          "type": "object",
+          "description": "Optional per-exercise target rep count overrides."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "planTier",
+        "trialDaysRemaining",
+        "childName",
+        "pin",
+        "ageTier",
+        "languages",
+        "primaryLanguage",
+        "rotateLanguages",
+        "enabledActivities",
+        "challengesPerRound",
+        "watchMinutes",
+        "dailyLimitMinutes",
+        "allowTapFallback",
+        "allowKidSearch",
+        "channels",
+        "customChallenges",
+        "exerciseRepOverrides",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SessionLog": {
+      "title": "SessionLog",
+      "description": "Completed challenge round unlocking YouTube watch time for a family account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoId": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 11,
+          "pattern": "^[a-zA-Z0-9_\\-]{11}$"
+        },
+        "videoTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "challengesCompleted": {
+          "type": "number"
+        },
+        "totalReps": {
+          "type": "number"
+        },
+        "watchMinutes": {
+          "type": "number"
+        },
+        "categories": {
+          "type": "array",
+          "description": "Activity categories completed in this round (1 to 6)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "videoId",
+        "videoTitle",
+        "challengesCompleted",
+        "totalReps",
+        "watchMinutes",
+        "categories",
+        "createdAt"
+      ]
+    },
+    "DemoFeedback": {
+      "title": "DemoFeedback",
+      "description": "Beta demo tester feedback and pricing interest captured for launch readiness.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "familyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "interestedInPlan": {
+          "type": "string",
+          "enum": ["monthly", "annual", "free_only"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "familyName",
+        "rating",
+        "comment",
+        "interestedInPlan",
+        "createdAt"
+      ]
+    },
+    "InteractionLog": {
+      "title": "InteractionLog",
+      "description": "Granular user and child interaction event logged under each family account (voice answers, taps, hints, exercises, video selections, unlocks).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "video_selected",
+            "challenge_started",
+            "voice_answer",
+            "tap_answer",
+            "exercise_completed",
+            "sign_completed",
+            "hint_used",
+            "round_completed",
+            "video_unlocked",
+            "language_changed",
+            "parent_opened",
+            "camera_error",
+            "mic_error",
+            "video_error",
+            "channel_error",
+            "issue_reported"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["physical", "numerical", "alphanumerical", "sign", "language", "translation", "general"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["es", "en", "pt", "ru", "fr", "it", "ht"]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["success", "retry", "info", "error"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "eventType",
+        "label",
+        "detail",
+        "category",
+        "language",
+        "outcome",
+        "createdAt"
+      ]
+    },
+    "TesterSessionDigest": {
+      "title": "TesterSessionDigest",
+      "description": "Memory-efficient rolled-up session summary per user capturing compact activity timeline, counts, device type, and encountered issues.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "childName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["mobile", "tablet", "desktop"]
+        },
+        "primaryLang": {
+          "type": "string",
+          "enum": ["es", "en", "pt", "ru", "fr", "it", "ht"]
+        },
+        "languagesUsed": {
+          "type": "array",
+          "description": "Unique language codes used in this session (1 to 7)."
+        },
+        "categoriesUsed": {
+          "type": "array",
+          "description": "Unique activity categories attempted in this session (0 to 6)."
+        },
+        "roundsCompleted": {
+          "type": "number"
+        },
+        "challengesCompleted": {
+          "type": "number"
+        },
+        "retriesCount": {
+          "type": "number"
+        },
+        "hintsUsed": {
+          "type": "number"
+        },
+        "repsCount": {
+          "type": "number"
+        },
+        "watchMinutes": {
+          "type": "number"
+        },
+        "issueCount": {
+          "type": "number"
+        },
+        "events": {
+          "type": "array",
+          "description": "Up to 25 compact pipe-delimited activity log entries."
+        },
+        "issues": {
+          "type": "array",
+          "description": "Up to 12 compact pipe-delimited error or friction entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "username",
+        "childName",
+        "deviceType",
+        "primaryLang",
+        "languagesUsed",
+        "categoriesUsed",
+        "roundsCompleted",
+        "challengesCompleted",
+        "retriesCount",
+        "hintsUsed",
+        "repsCount",
+        "watchMinutes",
+        "issueCount",
+        "events",
+        "issues",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/FamilyAccount" },
+      "description": "Per-family parental settings, approved YouTube channels, custom challenges, and beta/trial plan metadata."
+    },
+    "/families/{familyId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/SessionLog" },
+      "description": "Subcollection of completed learning rounds and earned watch time per family."
+    },
+    "/families/{familyId}/interactions/{interactionId}": {
+      "schema": { "$ref": "#/entities/InteractionLog" },
+      "description": "Subcollection of detailed user and child interactions logged under each family account."
+    },
+    "/testerSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TesterSessionDigest" },
+      "description": "Memory-saving batched session digests and issue logs readable by the owner and founder admin."
+    },
+    "/demoFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/DemoFeedback" },
+      "description": "Beta demo tester feedback and plan interest submissions."
+    }
+  }
+}

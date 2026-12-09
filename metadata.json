@@ -1,0 +1,6 @@
+{
+  "name": "Vladistation Kids",
+  "description": "Interactive voice, movement, and sign-language learning gate for kids to earn YouTube watch time, with a full parental dashboard.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

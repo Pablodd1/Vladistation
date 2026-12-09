@@ -1,0 +1,282 @@
+import { useEffect } from 'react';
+import {
+  Check,
+  Play,
+  ShieldCheck,
+  User as UserIcon,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import type { LanguageCode } from '../types.ts';
+import { APP_I18N } from '../data/i18n.ts';
+import { BETA_GUIDE_I18N } from '../data/betaGuides.ts';
+import { LANDING_STORY_I18N } from '../data/heroPresentation.ts';
+import { speak, stopSpeaking, unlockAudio } from '../utils/speech.ts';
+import { HeroVideoPresentation } from './HeroVideoPresentation.tsx';
+import vladistationLogo from '../assets/images/vladistation_logo_1796684326983.jpg';
+
+export const LOGO_SRC = vladistationLogo;
+export const APP_SLOGAN = 'Kids play to watch, parents stay in control.';
+
+interface WelcomeLandingProps {
+  uiLang: LanguageCode;
+  testerUsername: string;
+  onChangeTesterUsername: (name: string) => void;
+  authLoading: boolean;
+  authError: string | null;
+  autoReadInstructions: boolean;
+  onToggleAutoRead: () => void;
+  onSignInGoogle: () => void;
+  onContinueGuestDemo: (username: string) => void;
+}
+
+export function WelcomeLanding({
+  uiLang,
+  testerUsername,
+  onChangeTesterUsername,
+  authLoading,
+  authError,
+  autoReadInstructions,
+  onToggleAutoRead,
+  onSignInGoogle,
+  onContinueGuestDemo,
+}: WelcomeLandingProps) {
+  const t = APP_I18N[uiLang];
+  const g = BETA_GUIDE_I18N[uiLang];
+  const story = LANDING_STORY_I18N[uiLang];
+
+  useEffect(() => {
+    if (!autoReadInstructions) return;
+    speak(t.welcome.spokenIntro, uiLang);
+    return () => {
+      stopSpeaking();
+    };
+  }, [autoReadInstructions, uiLang, t.welcome.spokenIntro]);
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+      {/* SECTION 1: HERO — Clear Promise + 16:9 HD Video Presentation Centerpiece */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left Column (5 cols): Proposition + Quick Start */}
+        <div className="lg:col-span-5 flex flex-col justify-center">
+          <div className="flex items-center gap-3">
+            <img
+              src={LOGO_SRC}
+              alt="Vladistation Kids logo"
+              referrerPolicy="no-referrer"
+              className="w-12 h-12 rounded-2xl object-cover border border-slate-200 bg-white shrink-0"
+            />
+            <p className="text-xs font-semibold text-sky-700">{story.kicker}</p>
+          </div>
+
+          <h1 className="mt-5 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] text-balance">
+            {story.heroHeadline}
+          </h1>
+
+          <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            {story.heroSubheadline}
+          </p>
+
+          {/* Simple Username Quick Start (no password needed — compact beta logging) */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              onContinueGuestDemo(testerUsername);
+            }}
+            className="mt-6 p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5"
+          >
+            <label className="block text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <UserIcon className="w-3.5 h-3.5 text-sky-600" />
+              <span>{g.usernameLabel}</span>
+            </label>
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                value={testerUsername}
+                onChange={(e) => onChangeTesterUsername(e.target.value.slice(0, 60))}
+                placeholder={g.usernamePlaceholder}
+                className="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-display font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>{g.startWithNameBtn}</span>
+              </button>
+            </div>
+            <p className="text-[11px] text-slate-500">{g.usernameHint}</p>
+          </form>
+
+          <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              disabled={authLoading}
+              onClick={onSignInGoogle}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 disabled:opacity-50 rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>{authLoading ? t.welcome.signingIn : t.welcome.signInGoogle}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                speak(t.welcome.spokenIntro, uiLang);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Volume2 className="w-4 h-4" />
+              <span>{t.readInstructions}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                onToggleAutoRead();
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-xl border transition-colors cursor-pointer whitespace-nowrap ${
+                autoReadInstructions
+                  ? 'text-emerald-800 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
+                  : 'text-slate-600 bg-white border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              {autoReadInstructions ? (
+                <Volume2 className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
+              <span>{autoReadInstructions ? t.autoReadOn : t.autoReadOff}</span>
+            </button>
+          </div>
+
+          {authError && <p className="mt-3 text-sm font-medium text-rose-600">{authError}</p>}
+
+          <p className="mt-4 text-xs text-slate-500 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{t.welcome.cameraPrivacy}</span>
+          </p>
+        </div>
+
+        {/* Right Column (7 cols): Short HD Interactive Video Presentation */}
+        <div className="lg:col-span-7">
+          <HeroVideoPresentation uiLang={uiLang} />
+        </div>
+      </section>
+
+      {/* SECTION 2: 4 DEVELOPMENTAL PILLARS — Asymmetric Editorial Bento Grid */}
+      <section className="pt-2 border-t border-slate-200">
+        <div className="pt-8 max-w-2xl">
+          <p className="text-xs font-semibold text-sky-700">{story.pillarsEyebrow}</p>
+          <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-balance">
+            {story.pillarsTitle}
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            {story.pillarsSubtitle}
+          </p>
+        </div>
+
+        <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {story.pillars.map((pillar, idx) => {
+            const spanClass =
+              idx === 0 || idx === 3 ? 'lg:col-span-7 bg-white' : 'lg:col-span-5 bg-slate-50/80';
+            return (
+              <div
+                key={pillar.num}
+                className={`${spanClass} border border-slate-200 rounded-2xl p-6 flex flex-col justify-between`}
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-mono text-sm font-bold text-sky-700 tabular-nums">
+                      {pillar.num}.
+                    </span>
+                    <span className="text-xs font-medium text-slate-500 text-right">
+                      {pillar.outcome}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-extrabold text-slate-900 tracking-tight">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{pillar.body}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* SECTION 3: HOW EVERY SESSION WORKS — Clean 3-Step Editorial Strip */}
+      <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-slate-100">
+          <div>
+            <p className="text-xs font-semibold text-slate-500">{t.welcome.howItWorksEyebrow}</p>
+            <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
+              {t.welcome.howItWorksTitle}
+            </h2>
+          </div>
+          <p className="text-xs text-slate-500">
+            <span>{t.welcome.worksOnDevices}</span>
+            <span className="mx-2" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-semibold text-slate-800">{t.welcome.languagesBadge}</span>
+          </p>
+        </div>
+
+        <ol className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <li className="space-y-2">
+            <span className="font-mono text-sm font-bold text-sky-700">01.</span>
+            <p className="font-display text-lg font-bold text-slate-900">{t.welcome.step1Title}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{t.welcome.step1Body}</p>
+          </li>
+          <li className="space-y-2 md:border-l md:border-slate-100 md:pl-8">
+            <span className="font-mono text-sm font-bold text-emerald-700">02.</span>
+            <p className="font-display text-lg font-bold text-slate-900">{t.welcome.step2Title}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{t.welcome.step2Body}</p>
+          </li>
+          <li className="space-y-2 md:border-l md:border-slate-100 md:pl-8">
+            <span className="font-mono text-sm font-bold text-amber-700">03.</span>
+            <p className="font-display text-lg font-bold text-slate-900">{t.welcome.step3Title}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{t.welcome.step3Body}</p>
+          </li>
+        </ol>
+      </section>
+
+      {/* SECTION 4: FREE BETA & UPCOMING $9.99/MONTH PLAN (NOT CHARGING YET) */}
+      <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <p className="text-xs font-semibold text-emerald-700">{t.welcome.betaOpen}</p>
+          <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
+            {t.welcome.betaTitle}
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-600 max-w-xl leading-relaxed">
+            {t.welcome.betaBody}
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+          <div className="px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 min-w-[200px]">
+            <p className="text-xs font-semibold text-slate-500">{t.welcome.betaPlanLabel}</p>
+            <p className="mt-1 font-display text-3xl font-extrabold text-slate-900 tabular-nums">
+              $0
+              <span className="text-sm font-medium text-slate-500"> {t.welcome.betaPlanSub}</span>
+            </p>
+            <p className="mt-2 text-xs text-emerald-700 font-medium flex items-center gap-1">
+              <Check className="w-3.5 h-3.5" /> {t.welcome.betaPlanActive}
+            </p>
+          </div>
+
+          <div className="px-5 py-4 rounded-2xl bg-sky-50/60 border border-sky-200 min-w-[200px]">
+            <p className="text-xs font-semibold text-sky-800">{t.welcome.foundingLabel}</p>
+            <p className="mt-1 font-display text-3xl font-extrabold text-slate-900 tabular-nums">
+              $9.99
+              <span className="text-sm font-medium text-slate-500"> {t.welcome.foundingSub}</span>
+            </p>
+            <p className="mt-2 text-xs text-slate-600">{t.welcome.foundingNote}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
