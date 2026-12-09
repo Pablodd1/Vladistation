@@ -47,6 +47,8 @@ import { ChallengeStage, type LogInteractionPayload } from './components/Challen
 import { RewardPlayer } from './components/RewardPlayer.tsx';
 import { ParentGateModal } from './components/ParentGateModal.tsx';
 import { ParentalDashboard } from './components/ParentalDashboard.tsx';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton.tsx';
+import { PRIVACY_I18N, PrivacyPolicyModal } from './components/PrivacyPolicyModal.tsx';
 
 type AppView = 'welcome' | 'pick' | 'challenge' | 'reward' | 'parent';
 
@@ -80,6 +82,7 @@ export default function App() {
   const [bonusRepsCount, setBonusRepsCount] = useState(0);
   const [bonusCategories, setBonusCategories] = useState<ActivityCategory[]>([]);
   const [showParentGate, setShowParentGate] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Simple tester username (works without Google sign-in for lightweight beta logging)
@@ -473,8 +476,9 @@ export default function App() {
             </label>
           </nav>
 
-          {/* Zone 3: Single primary action */}
-          <div className="shrink-0">
+          {/* Zone 3: Install App (when available) + primary action */}
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton uiLang={uiLang} />
             {view === 'parent' ? (
               <button
                 type="button"
@@ -638,7 +642,19 @@ export default function App() {
             <p className="font-display text-sm font-bold text-slate-900">
               Vladistation Kids · {t.brandSlogan}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">{t.footer.privacyLine}</p>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+              <span>{t.footer.privacyLine}</span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowPrivacyModal(true)}
+                className="font-semibold text-sky-700 hover:text-sky-800 hover:underline cursor-pointer"
+              >
+                {PRIVACY_I18N[uiLang].linkLabel}
+              </button>
+            </div>
           </div>
 
           <div className="sm:text-right">
@@ -655,6 +671,12 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {showPrivacyModal && (
+        <PrivacyPolicyModal uiLang={uiLang} onClose={() => setShowPrivacyModal(false)} />
+      )}
+
+      <OfflineIndicator uiLang={uiLang} />
 
       {showParentGate && (
         <ParentGateModal
