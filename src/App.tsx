@@ -486,7 +486,7 @@ export default function App() {
                   stopSpeaking();
                   setView('pick');
                 }}
-                className="px-4 py-2 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-[18px] py-[9px] text-[15px] font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm shadow-red-600/25 ring-1 ring-red-500/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.kidMode}
               </button>
@@ -494,7 +494,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowParentGate(true)}
-                className="px-4 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-[18px] py-[9px] text-[15px] font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm shadow-red-600/25 ring-1 ring-red-500/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.parentMode}
               </button>
