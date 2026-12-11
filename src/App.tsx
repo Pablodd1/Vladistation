@@ -417,29 +417,30 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-      {/* Clean 3-zone Top Bar Contract */}
+      {/* Clean 3-zone Top Bar Contract (Parents button placed first on mobile for easy visual access) */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
-          {/* Zone 1: Single-line brand mark */}
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-6 md:gap-8">
+          {/* Zone 1: Single-line brand mark (second on mobile, first on desktop) */}
           <button
             type="button"
             onClick={() => {
               stopSpeaking();
               setView(view === 'welcome' ? 'welcome' : 'pick');
             }}
-            className="flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="order-2 md:order-1 flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <img
               src={LOGO_SRC}
               alt="Vladistation Kids"
               referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-lg object-cover border border-slate-200 bg-white shrink-0"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-cover border border-slate-200 bg-white shrink-0"
             />
-            <span>Vladistation Kids</span>
+            <span className="sm:hidden">Vladistation</span>
+            <span className="hidden sm:inline">Vladistation Kids</span>
           </button>
 
-          {/* Zone 2: Global 6-language switcher (desktop links + mobile selector) */}
-          <nav className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-slate-500">
+          {/* Zone 2: Global 7-language switcher (third on mobile, centered on desktop) */}
+          <nav className="order-3 md:order-2 flex items-center gap-3 sm:gap-5 text-sm font-medium text-slate-500">
             <div className="hidden md:flex items-center gap-5">
               {ALL_LANGUAGES.map((code) => {
                 const active = uiLang === code;
@@ -465,7 +466,7 @@ export default function App() {
               <select
                 value={uiLang}
                 onChange={(e) => handleSelectGlobalLanguage(e.target.value as LanguageCode)}
-                className="px-2.5 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 border border-slate-200 rounded-lg"
+                className="px-2 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 border border-slate-200 rounded-lg"
               >
                 {ALL_LANGUAGES.map((code) => (
                   <option key={code} value={code}>
@@ -476,9 +477,8 @@ export default function App() {
             </label>
           </nav>
 
-          {/* Zone 3: Install App (when available) + primary action */}
-          <div className="flex items-center gap-2 shrink-0">
-            <PWAInstallButton uiLang={uiLang} />
+          {/* Zone 3: Parents / Kid Mode primary action (FIRST on cellphone, right-aligned on desktop) */}
+          <div className="order-1 md:order-3 flex items-center gap-2 shrink-0">
             {view === 'parent' ? (
               <button
                 type="button"
@@ -486,7 +486,7 @@ export default function App() {
                   stopSpeaking();
                   setView('pick');
                 }}
-                className="px-[18px] py-[9px] text-[15px] font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm shadow-red-600/25 ring-1 ring-red-500/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="order-1 md:order-2 px-4 py-2 sm:px-[18px] sm:py-[9px] text-[15px] font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm shadow-red-600/25 ring-1 ring-red-500/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.kidMode}
               </button>
@@ -494,11 +494,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowParentGate(true)}
-                className="px-[18px] py-[9px] text-[15px] font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm shadow-red-600/25 ring-1 ring-red-500/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="order-1 md:order-2 px-4 py-2 sm:px-[18px] sm:py-[9px] text-[15px] font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm shadow-red-600/25 ring-1 ring-red-500/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.parentMode}
               </button>
             )}
+            <div className="order-2 md:order-1">
+              <PWAInstallButton uiLang={uiLang} />
+            </div>
           </div>
         </div>
       </header>
