@@ -29,14 +29,17 @@ export interface StarterChannelPreset {
 }
 
 export const KID_STARTER_CHANNELS: StarterChannelPreset[] = [
-  { handle: '@msrachel', name: 'Ms Rachel', langTag: 'EN' },
+  { handle: '@Numberblocks', name: 'Numberblocks · Math', langTag: 'EN' },
+  { handle: '@SciShowKids', name: 'SciShow Kids · Science', langTag: 'EN' },
+  { handle: '@NatGeoKids', name: 'Nat Geo Kids · Nature', langTag: 'EN' },
+  { handle: '@PBSKIDS', name: 'PBS KIDS · Stories', langTag: 'EN' },
+  { handle: '@CosmicKidsYoga', name: 'Cosmic Kids Yoga', langTag: 'EN' },
+  { handle: '@msrachel', name: 'Ms. Rachel · Speech', langTag: 'EN' },
+  { handle: '@SmileandLearnEnglish', name: 'Smile & Learn · School', langTag: 'EN' },
+  { handle: '@SmileandLearnEspanol', name: 'Smile & Learn · Escuela', langTag: 'ES' },
+  { handle: '@MundoBita', name: 'Mundo Bita · Educação', langTag: 'PT-BR' },
   { handle: '@SuperSimpleSongs', name: 'Super Simple Songs', langTag: 'EN' },
-  { handle: '@Cocomelon', name: 'CoComelon', langTag: 'EN' },
   { handle: '@CantaJuego', name: 'CantaJuego', langTag: 'ES' },
-  { handle: '@ElReinoInfantil', name: 'El Reino Infantil', langTag: 'ES' },
-  { handle: '@GalinhaPintadinha', name: 'Galinha Pintadinha', langTag: 'PT-BR' },
-  { handle: '@MundoBita', name: 'Mundo Bita', langTag: 'PT-BR' },
-  { handle: '@MashaBearRU', name: 'Маша и Медведь', langTag: 'RU' },
   { handle: '@Titounis', name: 'Monde des Titounis', langTag: 'FR' },
 ];
 

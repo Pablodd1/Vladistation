@@ -313,37 +313,37 @@ export function HeroVideoPresentation({ uiLang }: HeroVideoPresentationProps) {
         />
 
         {/* Top subtle presentation metadata bar */}
-        <div className="absolute top-0 inset-x-0 z-30 px-4 sm:px-5 py-3.5 flex items-center justify-between text-xs font-medium text-white/90">
-          <span className="tracking-wide">
+        <div className="absolute top-0 inset-x-0 z-30 px-3 sm:px-5 py-2.5 sm:py-3.5 flex items-center justify-between text-[11px] sm:text-xs font-medium text-white/90">
+          <span className="tracking-wide truncate">
             {copy.videoLabel}
-            <span className="mx-2 text-white/50" aria-hidden="true">
+            <span className="mx-1.5 sm:mx-2 text-white/50" aria-hidden="true">
               ·
             </span>
             <span className="font-mono tabular-nums text-white/80">
               0:{String(currentSec).padStart(2, '0')} / 0:{String(totalSec).padStart(2, '0')}
             </span>
           </span>
-          <span className="font-semibold text-sky-300">{activeScene.chapter}</span>
+          <span className="font-semibold text-sky-300 shrink-0 ml-2">{activeScene.chapter}</span>
         </div>
 
         {/* Bottom cinematic caption & live training callout */}
-        <div className="absolute bottom-0 inset-x-0 z-30 px-4 sm:px-6 pb-4 sm:pb-5 pt-8">
-          <p className="text-xs font-semibold text-sky-300 tracking-wide">
+        <div className="absolute bottom-0 inset-x-0 z-30 px-3 sm:px-6 pb-2.5 sm:pb-5 pt-4 sm:pt-8">
+          <p className="text-[11px] sm:text-xs font-semibold text-sky-300 tracking-wide truncate">
             {activeScene.metricText}
           </p>
-          <h2 className="mt-1 font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight text-balance">
+          <h2 className="mt-0.5 sm:mt-1 font-display text-base sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight text-balance">
             {activeScene.title}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-slate-200 max-w-xl leading-snug sm:leading-relaxed line-clamp-2">
             {activeScene.caption}
           </p>
         </div>
       </div>
 
       {/* Interactive 4-Chapter Timeline & Media Controls */}
-      <div className="bg-slate-950 px-4 sm:px-5 py-3.5 space-y-3 border-t border-slate-800">
+      <div className="bg-slate-950 px-3 sm:px-5 py-2.5 sm:py-3.5 space-y-2.5 sm:space-y-3 border-t border-slate-800">
         {/* 4-segment clickable progress scrubber */}
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
           {scenes.map((scene, idx) => {
             const fillPct =
               idx < activeIndex ? 100 : idx === activeIndex ? Math.round(sceneProgress * 100) : 0;
@@ -361,7 +361,7 @@ export function HeroVideoPresentation({ uiLang }: HeroVideoPresentationProps) {
                   />
                 </div>
                 <span
-                  className={`mt-1.5 block text-[11px] font-medium truncate transition-colors ${
+                  className={`mt-1 block text-[10px] sm:text-[11px] font-medium truncate transition-colors ${
                     idx === activeIndex
                       ? 'text-white font-semibold'
                       : 'text-slate-400 group-hover:text-slate-200'
@@ -375,12 +375,12 @@ export function HeroVideoPresentation({ uiLang }: HeroVideoPresentationProps) {
         </div>
 
         {/* Control strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pt-0.5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={handleTogglePlay}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-950 bg-white hover:bg-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-950 bg-white hover:bg-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
               <span>{isPlaying ? 'Pause' : 'Play'}</span>
@@ -389,7 +389,7 @@ export function HeroVideoPresentation({ uiLang }: HeroVideoPresentationProps) {
             <button
               type="button"
               onClick={handleToggleVoice}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 voiceEnabled
                   ? 'bg-sky-600 text-white hover:bg-sky-500'
                   : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
@@ -413,7 +413,7 @@ export function HeroVideoPresentation({ uiLang }: HeroVideoPresentationProps) {
             type="button"
             disabled={exportingHd}
             onClick={() => void handleDownloadHdVideo()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 disabled:opacity-60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 disabled:opacity-60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{exportingHd ? copy.renderingHdBtn : copy.downloadHdBtn}</span>

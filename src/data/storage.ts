@@ -35,10 +35,22 @@ export function loadParentalConfig(): ParentalConfig {
         Array.isArray(parsed.enabledActivities) && parsed.enabledActivities.length > 0
           ? parsed.enabledActivities
           : DEFAULT_CONFIG.enabledActivities,
-      channels:
-        Array.isArray(parsed.channels) && parsed.channels.length > 0
-          ? parsed.channels
-          : DEFAULT_CONFIG.channels,
+      channels: (() => {
+        if (!Array.isArray(parsed.channels) || parsed.channels.length === 0) {
+          return DEFAULT_CONFIG.channels;
+        }
+        const ids = parsed.channels.map((c) => c.id).sort().join(',');
+        const isUntouchedLegacyDefault =
+          ids === 'ch-cocomelon,ch-pbskids,ch-sesame,ch-supersimple';
+        if (isUntouchedLegacyDefault) {
+          return DEFAULT_CONFIG.channels;
+        }
+        return parsed.channels.map((ch) =>
+          ch.channelId === 'UCrNnk0wDeJCz11w823x0B9w'
+            ? { ...ch, channelId: 'UCrNnk0wFBnCS1awGjq_ijGQ' }
+            : ch
+        );
+      })(),
       customChallenges: Array.isArray(parsed.customChallenges) ? parsed.customChallenges : [],
       exerciseRepOverrides: parsed.exerciseRepOverrides || {},
       challengesPerRound: Math.min(10, Math.max(1, Number(parsed.challengesPerRound) || 3)),

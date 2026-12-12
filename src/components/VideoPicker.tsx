@@ -207,9 +207,9 @@ export function VideoPicker({
             : null;
 
   return (
-    <div className={`max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 ${selectedVideo ? 'pb-36 sm:pb-32' : ''}`}>
+    <div className={`max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-8 ${selectedVideo ? 'pb-36 sm:pb-32' : ''}`}>
       {/* Go Back to Main Page */}
-      <div className="mb-3">
+      <div className="mb-2.5 sm:mb-3">
         <button
           type="button"
           onClick={onGoHome}
@@ -221,35 +221,35 @@ export function VideoPicker({
       </div>
 
       {/* Hero header row */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-slate-200">
         <div>
-          <p className="text-sm font-medium text-slate-500">
+          <p className="text-xs sm:text-sm font-medium text-slate-500">
             <span>{config.childName}</span>
-            <span className="mx-2" aria-hidden="true">·</span>
+            <span className="mx-1.5 sm:mx-2" aria-hidden="true">·</span>
             <span className="tabular-nums">
               {t.picker.roundLabel} {roundNumber}
             </span>
-            <span className="mx-2" aria-hidden="true">·</span>
+            <span className="mx-1.5 sm:mx-2" aria-hidden="true">·</span>
             <span className="tabular-nums">
               {config.challengesPerRound} {t.picker.challengeUnit} → {config.watchMinutes} {t.minShort}
             </span>
           </p>
-          <h1 className="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-0.5 sm:mt-1 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
             {t.picker.heading}
           </h1>
-          <p className="mt-1 text-base text-slate-600">{t.picker.subtitle}</p>
+          <p className="mt-0.5 sm:mt-1 text-sm sm:text-base text-slate-600">{t.picker.subtitle}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => {
               unlockAudio();
               speak(t.picker.spokenGuide, uiLang);
             }}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Volume2 className="w-4 h-4" />
+            <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>{t.readInstructions}</span>
           </button>
 
@@ -259,33 +259,44 @@ export function VideoPicker({
               unlockAudio();
               onToggleAutoRead();
             }}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold rounded-xl border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-xl border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               autoReadInstructions
                 ? 'text-emerald-800 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
                 : 'text-slate-600 bg-white border-slate-200 hover:bg-slate-50'
             }`}
           >
-            {autoReadInstructions ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+            {autoReadInstructions ? (
+              <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            )}
             <span>{autoReadInstructions ? t.autoReadOn : t.autoReadOff}</span>
           </button>
 
           <button
             type="button"
             onClick={() => void loadChannelVideos()}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             title={t.picker.refresh}
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span>{t.picker.refresh}</span>
+            <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${loading ? 'animate-spin' : ''}`} />
+            <span className="hidden sm:inline">{t.picker.refresh}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleFullscreen}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            title={isFullscreen ? t.picker.exitFullscreen : t.picker.fullscreen}
           >
-            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-            <span>{isFullscreen ? t.picker.exitFullscreen : t.picker.fullscreen}</span>
+            {isFullscreen ? (
+              <Minimize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            )}
+            <span className="hidden sm:inline">
+              {isFullscreen ? t.picker.exitFullscreen : t.picker.fullscreen}
+            </span>
           </button>
         </div>
       </div>
@@ -327,12 +338,12 @@ export function VideoPicker({
       )}
 
       {/* Channel profile filter bar & optional search */}
-      <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5 p-1 bg-slate-200/70 rounded-xl overflow-x-auto max-w-full">
+      <div className="mt-3.5 sm:mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-1.5 p-1 bg-slate-200/70 rounded-xl overflow-x-auto max-w-full">
           <button
             type="button"
             onClick={() => setActiveChannelId('all')}
-            className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeChannelId === 'all'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -345,7 +356,7 @@ export function VideoPicker({
               key={ch.id}
               type="button"
               onClick={() => setActiveChannelId(ch.channelId)}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeChannelId === ch.channelId
                   ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -379,39 +390,39 @@ export function VideoPicker({
         )}
       </div>
 
-      {/* Video Gallery Grid — selecting any card brings the Play/Start button right inside the card AND at the floating bottom dock */}
+      {/* Video Gallery Grid — compact 2-column on cellphone so kids see 4 educational videos at once */}
       {loading && videos.length === 0 ? (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-4 sm:mt-6 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
               className="bg-white border border-slate-200 rounded-2xl overflow-hidden animate-pulse"
             >
               <div className="aspect-video bg-slate-200" />
-              <div className="p-4 space-y-2">
-                <div className="h-4 bg-slate-200 rounded w-3/4" />
+              <div className="p-2.5 sm:p-4 space-y-2">
+                <div className="h-3.5 sm:h-4 bg-slate-200 rounded w-3/4" />
                 <div className="h-3 bg-slate-100 rounded w-1/3" />
               </div>
             </div>
           ))}
         </div>
       ) : errorText && visibleVideos.length === 0 ? (
-        <div className="mt-8 p-8 bg-white border border-slate-200 rounded-2xl text-center">
+        <div className="mt-6 sm:mt-8 p-6 sm:p-8 bg-white border border-slate-200 rounded-2xl text-center">
           <Tv className="w-10 h-10 text-slate-400 mx-auto" />
           <p className="mt-3 text-base font-semibold text-slate-800">{errorText}</p>
           <p className="mt-1 text-sm text-slate-500">{t.picker.openDashboardHint}</p>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-4 sm:mt-6 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
           {visibleVideos.map((video) => {
             const isSelected = selectedVideo?.id === video.id;
             const thumbFailed = Boolean(brokenThumbs[video.id]);
             return (
               <div
                 key={`${video.channelId}-${video.id}`}
-                className={`group flex flex-col bg-white rounded-2xl overflow-hidden border-2 transition-all ${
+                className={`group flex flex-col bg-white rounded-xl sm:rounded-2xl overflow-hidden border-2 transition-all ${
                   isSelected
-                    ? 'border-sky-600 shadow-lg ring-4 ring-sky-100 -translate-y-0.5'
+                    ? 'border-sky-600 shadow-lg ring-2 sm:ring-4 ring-sky-100 -translate-y-0.5'
                     : 'border-slate-200 hover:border-sky-300 hover:-translate-y-0.5'
                 }`}
               >
@@ -430,9 +441,9 @@ export function VideoPicker({
                 >
                   <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
                     {thumbFailed ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-500 p-4">
-                        <Tv className="w-8 h-8 mb-2" />
-                        <span className="text-xs font-medium text-center line-clamp-2">
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-500 p-3">
+                        <Tv className="w-7 h-7 mb-1.5" />
+                        <span className="text-[11px] font-medium text-center line-clamp-2">
                           {video.title}
                         </span>
                       </div>
@@ -448,22 +459,22 @@ export function VideoPicker({
                         className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                       />
                     )}
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
+                    <div className="absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none" />
                     <div
-                      className={`absolute bottom-2.5 right-2.5 w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-colors ${
+                      className={`absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-sm transition-colors ${
                         isSelected
                           ? 'bg-sky-600 text-white'
                           : 'bg-white/95 text-slate-900 group-hover:bg-sky-600 group-hover:text-white'
                       }`}
                     >
-                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                      <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current ml-0.5" />
                     </div>
                   </div>
-                  <div className="p-4 flex-1">
-                    <p className="text-xs font-medium text-slate-500 truncate">
+                  <div className="p-2.5 sm:p-4 flex-1">
+                    <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">
                       {video.channelTitle}
                     </p>
-                    <h3 className="mt-1 font-display text-base font-bold text-slate-900 line-clamp-2 leading-snug">
+                    <h3 className="mt-0.5 sm:mt-1 font-display text-xs sm:text-base font-bold text-slate-900 line-clamp-2 leading-snug">
                       {video.title}
                     </h3>
                   </div>
@@ -471,14 +482,14 @@ export function VideoPicker({
 
                 {/* Inline Start Game button right on the selected video card — zero scrolling up! */}
                 {isSelected && !dailyLimitReached && (
-                  <div className="px-4 pb-4 pt-1 animate-pop">
+                  <div className="px-2.5 pb-2.5 sm:px-4 sm:pb-4 pt-0.5 animate-pop">
                     <button
                       type="button"
                       onClick={() => onStartChallenges(video)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-base font-display font-extrabold text-white bg-sky-600 hover:bg-sky-700 active:scale-[0.98] rounded-xl shadow-sm transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-base font-display font-extrabold text-white bg-sky-600 hover:bg-sky-700 active:scale-[0.98] rounded-lg sm:rounded-xl shadow-sm transition-all cursor-pointer"
                     >
-                      <Play className="w-5 h-5 fill-current" />
-                      <span>{t.picker.playCta}</span>
+                      <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                      <span className="truncate">{t.picker.playCta}</span>
                     </button>
                   </div>
                 )}
@@ -490,14 +501,14 @@ export function VideoPicker({
 
       {/* Floating Sticky Bottom Play/Start Dock — stays right in reach regardless of scroll position */}
       {selectedVideo && !dailyLimitReached && (
-        <div className="fixed bottom-4 inset-x-4 z-40 pointer-events-none">
-          <div className="pointer-events-auto max-w-3xl mx-auto bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 animate-pop">
-            <div className="flex items-center gap-3 min-w-0">
+        <div className="fixed bottom-2.5 inset-x-2.5 sm:bottom-4 sm:inset-x-4 z-40 pointer-events-none">
+          <div className="pointer-events-auto max-w-3xl mx-auto bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 p-2.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 animate-pop">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <img
                 src={selectedVideo.thumb}
                 alt={selectedVideo.title}
                 referrerPolicy="no-referrer"
-                className="w-20 sm:w-24 aspect-video object-cover rounded-xl bg-slate-800 shrink-0"
+                className="w-16 sm:w-24 aspect-video object-cover rounded-lg sm:rounded-xl bg-slate-800 shrink-0"
               />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-sky-300 tabular-nums">
