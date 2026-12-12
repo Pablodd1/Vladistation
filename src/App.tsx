@@ -415,19 +415,29 @@ export default function App() {
 
   const t = APP_I18N[uiLang];
 
+  const handleGoHome = () => {
+    stopSpeaking();
+    setSelectedVideo(null);
+    setView('welcome');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Clean 3-zone Top Bar Contract (Parents button placed first on mobile for easy visual access) */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-6 md:gap-8">
-          {/* Zone 1: Single-line brand mark (second on mobile, first on desktop) */}
-          <button
-            type="button"
-            onClick={() => {
-              stopSpeaking();
-              setView(view === 'welcome' ? 'welcome' : 'pick');
+          {/* Zone 1: Single-line brand mark link to Main Page (second on mobile, first on desktop) */}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleGoHome();
             }}
-            className="order-2 md:order-1 flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+            title="Vladistation Kids"
+            className="order-2 md:order-1 flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 hover:text-sky-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <img
               src={LOGO_SRC}
@@ -437,7 +447,7 @@ export default function App() {
             />
             <span className="sm:hidden">Vladistation</span>
             <span className="hidden sm:inline">Vladistation Kids</span>
-          </button>
+          </a>
 
           {/* Zone 2: Global 7-language switcher (third on mobile, centered on desktop) */}
           <nav className="order-3 md:order-2 flex items-center gap-3 sm:gap-5 text-sm font-medium text-slate-500">
@@ -550,6 +560,7 @@ export default function App() {
             onSelectVideo={setSelectedVideo}
             onStartChallenges={handleStartChallenges}
             onOpenParentGate={() => setShowParentGate(true)}
+            onGoHome={handleGoHome}
             onVideosLoaded={setLoadedVideos}
             isFullscreen={isFullscreen}
             onToggleFullscreen={handleToggleFullscreen}
@@ -634,6 +645,7 @@ export default function App() {
               stopSpeaking();
               setView('pick');
             }}
+            onGoHome={handleGoHome}
           />
         )}
       </main>
@@ -643,7 +655,17 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="font-display text-sm font-bold text-slate-900">
-              Vladistation Kids · {t.brandSlogan}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleGoHome();
+                }}
+                className="hover:text-sky-700 hover:underline transition-colors"
+              >
+                Vladistation Kids
+              </a>{' '}
+              · {t.brandSlogan}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{t.footer.privacyLine}</span>

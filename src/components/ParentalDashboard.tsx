@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   AlertTriangle,
+  ArrowLeft,
   BarChart3,
   BookOpen,
   Check,
@@ -80,6 +81,7 @@ interface ParentalDashboardProps {
   onUpdateConfig: (next: ParentalConfig) => void;
   onClearHistory: () => void;
   onExit: () => void;
+  onGoHome: () => void;
 }
 
 type DashTab = 'channels' | 'activities' | 'rules' | 'history' | 'account' | 'admin';
@@ -125,7 +127,17 @@ export function ParentalDashboard({
   onUpdateConfig,
   onClearHistory,
   onExit,
+  onGoHome,
 }: ParentalDashboardProps) {
+  const backMainLabels: Record<LanguageCode, string> = {
+    en: 'Back to Main Page',
+    es: 'Volver al Inicio',
+    pt: 'Voltar à Página Inicial',
+    ru: 'На главную',
+    fr: 'Retour à l’accueil',
+    it: 'Torna alla Home',
+    ht: 'Retounen nan Paj Prensipal',
+  };
   const t = APP_I18N[uiLang];
   const d = t.dashboard;
   const g = BETA_GUIDE_I18N[uiLang];
@@ -483,6 +495,18 @@ export function ParentalDashboard({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      {/* Go Back to Main Page */}
+      <div className="mb-3">
+        <button
+          type="button"
+          onClick={onGoHome}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{backMainLabels[uiLang]}</span>
+        </button>
+      </div>
+
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>

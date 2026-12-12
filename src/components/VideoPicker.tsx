@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Maximize2,
   Minimize2,
   Play,
@@ -23,6 +24,7 @@ interface VideoPickerProps {
   onSelectVideo: (video: YouTubeVideo | null) => void;
   onStartChallenges: (video: YouTubeVideo) => void;
   onOpenParentGate: () => void;
+  onGoHome: () => void;
   onVideosLoaded: (videos: YouTubeVideo[]) => void;
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
@@ -47,6 +49,7 @@ export function VideoPicker({
   onSelectVideo,
   onStartChallenges,
   onOpenParentGate,
+  onGoHome,
   onVideosLoaded,
   isFullscreen,
   onToggleFullscreen,
@@ -54,6 +57,15 @@ export function VideoPicker({
   onToggleAutoRead,
   onLogIssue,
 }: VideoPickerProps) {
+  const backMainLabels: Record<LanguageCode, string> = {
+    en: 'Back to Main Page',
+    es: 'Volver al Inicio',
+    pt: 'Voltar à Página Inicial',
+    ru: 'На главную',
+    fr: 'Retour à l’accueil',
+    it: 'Torna alla Home',
+    ht: 'Retounen nan Paj Prensipal',
+  };
   const t = APP_I18N[uiLang];
   const dailyLimitReached =
     config.dailyLimitMinutes > 0 && todayWatchMinutes >= config.dailyLimitMinutes;
@@ -196,6 +208,18 @@ export function VideoPicker({
 
   return (
     <div className={`max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 ${selectedVideo ? 'pb-36 sm:pb-32' : ''}`}>
+      {/* Go Back to Main Page */}
+      <div className="mb-3">
+        <button
+          type="button"
+          onClick={onGoHome}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{backMainLabels[uiLang]}</span>
+        </button>
+      </div>
+
       {/* Hero header row */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
